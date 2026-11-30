@@ -1,0 +1,27 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.DS_Store
+.env
+.env.local
+# local testing artefacts
+shot*.png
+pdf-page1.png
+report-test.*
+
+# unrelated local project that happens to live in this folder
+digikala-autocart/
+
+# promo tooling intermediates (the rendered videos are kept)
+scripts/promo/raw/
+scripts/promo/fonts/
+scripts/promo/timeline.json
+scripts/promo/raw2/
+scripts/promo/timeline2.json
+scripts/promo/music.wav
+
+# large binaries are published as GitHub Release assets, not committed
+installer/*.exe
+docs/media/*.mp4

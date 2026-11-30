@@ -1,0 +1,5 @@
+# GNU-toolchain build configuration for this machine.
+# Standard builds use the MSVC toolchain; see BUILD.md.
+[target.x86_64-pc-windows-gnu]
+linker = "C:/Users/14041144/toolchain/mg/mingw64/bin/gcc.exe"
+ar = "C:/Users/14041144/toolchain/mg/mingw64/bin/ar.exe"

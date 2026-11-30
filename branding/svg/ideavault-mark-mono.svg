@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" style="color:#0F1530">
+  <defs>
+    <linearGradient id="iv-bg" x1="170" y1="96" x2="860" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B2350"/>
+      <stop offset="0.55" stop-color="#141B3A"/>
+      <stop offset="1" stop-color="#0E1329"/>
+    </linearGradient>
+    <linearGradient id="iv-ring" x1="252" y1="252" x2="772" y2="772" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C93FF"/>
+      <stop offset="0.5" stop-color="#4F6BFF"/>
+      <stop offset="1" stop-color="#3049E8"/>
+    </linearGradient>
+    <linearGradient id="iv-spark" x1="440" y1="360" x2="600" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD37A"/>
+      <stop offset="1" stop-color="#F5A524"/>
+    </linearGradient>
+    <radialGradient id="iv-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 470) scale(340)">
+      <stop stop-color="#4F6BFF" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#4F6BFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  
+  
+
+  <!-- Vault dial ring with four bolts -->
+  <circle cx="512" cy="512" r="252" stroke="currentColor" stroke-width="66" fill="none" />
+  <g stroke="currentColor" stroke-width="40" stroke-linecap="round">
+    <path d="M512 205v58"/>
+    <path d="M512 761v58"/>
+    <path d="M205 512h58"/>
+    <path d="M761 512h58"/>
+  </g>
+
+  <!-- Lightbulb keyhole: the idea at the centre of the vault -->
+  <path d="M512 338c-72.9 0-132 59.1-132 132 0 50.3 28.1 94.1 69.3 116.1 12.4 6.6 19.9 19.4 19.9 33.4v20.9c0 16.2 13.2 29.4 29.4 29.4h26.8c16.2 0 29.4-13.2 29.4-29.4v-20.9c0-14 7.5-26.8 19.9-33.4C616.9 564.1 645 520.3 645 470c0-72.9-59.1-132-133-132Z"
+    fill="none" fill-opacity="0" stroke="currentColor" stroke-width="34"/>
+  <path d="M512 424c-25.4 0-46 20.6-46 46 0 16.6 8.8 31.1 22 39.2v26.3c0 7.1 5.7 12.9 12.9 12.9h22.2c7.1 0 12.9-5.7 12.9-12.9v-26.3c13.2-8.1 22-22.6 22-39.2 0-25.4-20.6-46-46-46Z"
+    fill="currentColor"/>
+
+  <!-- Filament spark above the bulb -->
+  <g stroke="currentColor" stroke-width="22" stroke-linecap="round" opacity="1">
+    <path d="M512 268v-34"/>
+    <path d="M636 322l24-24"/>
+    <path d="M388 322l-24-24"/>
+  </g>
+</svg>

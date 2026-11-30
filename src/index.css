@@ -1,0 +1,396 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme — cool paper with deep-navy chrome */
+    --background: 220 33% 97%;
+    --foreground: 231 35% 14%;
+
+    --surface: 0 0% 100%;
+    --surface-muted: 220 24% 96%;
+    --surface-raised: 0 0% 100%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 231 35% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 231 35% 14%;
+
+    --primary: 231 88% 57%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 231 100% 96%;
+
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 231 30% 22%;
+
+    --muted: 220 20% 95%;
+    --muted-foreground: 228 12% 46%;
+
+    --accent: 220 22% 94%;
+    --accent-foreground: 231 35% 16%;
+
+    --destructive: 356 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-soft: 356 100% 96%;
+
+    --amber: 34 92% 50%;
+    --amber-soft: 38 100% 94%;
+
+    --success: 156 62% 38%;
+    --success-soft: 152 60% 94%;
+
+    --border: 222 20% 89%;
+    --input: 222 20% 87%;
+    --ring: 231 88% 57%;
+
+    --sidebar: 231 42% 12%;
+    --sidebar-foreground: 220 25% 93%;
+    --sidebar-muted: 228 16% 62%;
+    --sidebar-hover: 231 34% 19%;
+    --sidebar-active: 231 44% 24%;
+    --sidebar-border: 231 30% 20%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 231 32% 8%;
+    --foreground: 220 22% 91%;
+
+    --surface: 231 28% 11%;
+    --surface-muted: 231 26% 14%;
+    --surface-raised: 231 25% 15%;
+
+    --card: 231 28% 11%;
+    --card-foreground: 220 22% 91%;
+
+    --popover: 231 27% 13%;
+    --popover-foreground: 220 22% 91%;
+
+    --primary: 231 92% 68%;
+    --primary-foreground: 231 45% 10%;
+    --primary-soft: 231 40% 20%;
+
+    --secondary: 231 22% 17%;
+    --secondary-foreground: 220 20% 88%;
+
+    --muted: 231 22% 16%;
+    --muted-foreground: 228 12% 60%;
+
+    --accent: 231 24% 19%;
+    --accent-foreground: 220 22% 93%;
+
+    --destructive: 356 74% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-soft: 356 40% 18%;
+
+    --amber: 36 92% 60%;
+    --amber-soft: 36 40% 18%;
+
+    --success: 156 55% 50%;
+    --success-soft: 156 35% 16%;
+
+    --border: 231 20% 19%;
+    --input: 231 20% 22%;
+    --ring: 231 92% 68%;
+
+    --sidebar: 231 38% 7%;
+    --sidebar-foreground: 220 22% 90%;
+    --sidebar-muted: 228 13% 52%;
+    --sidebar-hover: 231 30% 14%;
+    --sidebar-active: 231 40% 19%;
+    --sidebar-border: 231 24% 14%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Inter, "Vazirmatn Variable", Vazirmatn, "Segoe UI", system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  .selectable {
+    user-select: text;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.22);
+  }
+
+  /* Persian/Arabic: automatic direction per paragraph */
+  .bidi {
+    unicode-bidi: plaintext;
+  }
+  /* Each paragraph picks its own direction; list and table boxes keep the block's. */
+  .bidi :is(p, h1, h2, h3, h4, h5, li > p, blockquote > p, td, th) {
+    unicode-bidi: plaintext;
+  }
+
+  .font-persian,
+  .bidi[dir="rtl"] {
+    font-family: "Vazirmatn Variable", Vazirmatn, "Segoe UI", sans-serif;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.45);
+    background-clip: content-box;
+    border: 3px solid transparent;
+  }
+
+  [data-slot="sidebar"] ::-webkit-scrollbar-thumb {
+    background: hsl(var(--sidebar-foreground) / 0.16);
+    background-clip: content-box;
+    border: 3px solid transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.65);
+    outline-offset: 1px;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  /* ---------- Markdown prose ---------- */
+  .prose-vault {
+    @apply text-[15px] leading-[1.75] text-foreground;
+  }
+  .prose-vault > * + * {
+    @apply mt-3;
+  }
+  .prose-vault h1 {
+    @apply mt-7 mb-3 text-[1.65rem] font-semibold tracking-[-0.015em] leading-tight;
+  }
+  .prose-vault h2 {
+    @apply mt-6 mb-2 text-[1.3rem] font-semibold tracking-[-0.01em] leading-snug;
+  }
+  .prose-vault h3 {
+    @apply mt-5 mb-2 text-[1.08rem] font-semibold leading-snug;
+  }
+  .prose-vault h4 {
+    @apply mt-4 mb-1 text-[0.95rem] font-semibold uppercase tracking-wide text-muted-foreground;
+  }
+  .prose-vault p {
+    @apply my-3;
+  }
+  .prose-vault a {
+    @apply text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary/70;
+  }
+  .prose-vault strong {
+    @apply font-semibold;
+  }
+  /* Markers sit with the text on whichever side it starts (Persian content is RTL). */
+  .prose-vault ul {
+    @apply my-3 list-disc space-y-1;
+    list-style-position: inside;
+    padding-inline-start: 0.35rem;
+  }
+  .prose-vault ol {
+    @apply my-3 list-decimal space-y-1;
+    list-style-position: inside;
+    padding-inline-start: 0.35rem;
+  }
+  .prose-vault li::marker {
+    color: hsl(var(--muted-foreground) / 0.75);
+  }
+  .prose-vault li p {
+    display: inline;
+  }
+  .prose-vault li > p {
+    @apply my-0;
+  }
+  .prose-vault blockquote {
+    @apply my-4 border-l-[3px] border-primary/35 bg-primary-soft/40 py-1 pl-4 pr-3 italic text-foreground/80;
+    border-radius: 0 6px 6px 0;
+  }
+  .prose-vault code {
+    @apply rounded-[5px] bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
+  }
+  .prose-vault pre {
+    @apply my-4 overflow-x-auto rounded-lg border border-border bg-surface-muted p-4 font-mono text-[0.82rem] leading-relaxed;
+    direction: ltr;
+    text-align: left;
+  }
+  .prose-vault pre code {
+    @apply bg-transparent p-0 text-[0.82rem];
+  }
+  .prose-vault hr {
+    @apply my-6 border-border;
+  }
+  .prose-vault table {
+    @apply my-4 w-full border-collapse overflow-hidden rounded-lg border border-border text-sm;
+  }
+  .prose-vault th {
+    @apply border border-border bg-surface-muted px-3 py-2 text-left font-semibold;
+  }
+  .prose-vault td {
+    @apply border border-border px-3 py-2 align-top;
+  }
+  .prose-vault img {
+    @apply my-4 max-w-full rounded-lg border border-border;
+  }
+  .prose-vault ul[data-type="taskList"] {
+    @apply list-none;
+    padding-inline-start: 0;
+  }
+  .prose-vault ul[data-type="taskList"] li {
+    @apply flex items-start gap-2;
+  }
+  .prose-vault .is-editor-empty:first-child::before {
+    @apply float-left h-0 pointer-events-none text-muted-foreground/60;
+    content: attr(data-placeholder);
+  }
+
+  .sidebar-item {
+    @apply relative flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium text-sidebar-foreground/80 transition-colors duration-100 hover:bg-sidebar-hover hover:text-sidebar-foreground;
+  }
+  .sidebar-item[data-active="true"] {
+    @apply bg-sidebar-active text-sidebar-foreground;
+  }
+  .sidebar-item[data-active="true"]::before {
+    content: "";
+    @apply absolute left-0 top-1/2 h-4 w-[2.5px] -translate-y-1/2 rounded-r-full bg-primary;
+  }
+
+  .surface-panel {
+    @apply rounded-xl border border-border bg-surface shadow-card;
+  }
+
+  .kbd {
+    @apply inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded border border-border bg-surface-muted px-1 font-sans text-[10px] font-medium text-muted-foreground;
+  }
+
+  .drag-over-target {
+    @apply ring-2 ring-primary/60 ring-offset-1 ring-offset-background;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .line-clamp-2-custom {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ------------------------------------------------------------------ RTL layer
+   Persian and Arabic flip the shell to right-to-left. Tailwind utilities are physical,
+   so the handful used in this app are mirrored here; content blocks keep their own
+   per-paragraph direction via unicode-bidi: plaintext. */
+[dir="rtl"] .rtl-swap {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .sidebar-item[data-active="true"]::before {
+  left: auto;
+  right: 0;
+  border-radius: 9999px 0 0 9999px;
+}
+[dir="rtl"] .ltr-only {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* margin auto flips */
+[dir="rtl"] .ml-auto { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .mr-auto { margin-right: 0; margin-left: auto; }
+
+/* text alignment */
+[dir="rtl"] .text-left { text-align: right; }
+[dir="rtl"] .text-right { text-align: left; }
+
+/* paddings used by the layout */
+[dir="rtl"] .pl-6 { padding-left: 0; padding-right: 1.5rem; }
+[dir="rtl"] .pr-6 { padding-right: 0; padding-left: 1.5rem; }
+[dir="rtl"] .pl-8 { padding-left: 0; padding-right: 2rem; }
+[dir="rtl"] .pr-8 { padding-right: 0; padding-left: 2rem; }
+[dir="rtl"] .pl-4 { padding-left: 0; padding-right: 1rem; }
+[dir="rtl"] .pr-4 { padding-right: 0; padding-left: 1rem; }
+[dir="rtl"] .pl-2\.5 { padding-left: 0; padding-right: 0.625rem; }
+[dir="rtl"] .pr-2\.5 { padding-right: 0; padding-left: 0.625rem; }
+[dir="rtl"] .pl-1 { padding-left: 0; padding-right: 0.25rem; }
+[dir="rtl"] .pr-1 { padding-right: 0; padding-left: 0.25rem; }
+[dir="rtl"] .pl-3\.5 { padding-left: 0; padding-right: 0.875rem; }
+[dir="rtl"] .pr-3\.5 { padding-right: 0; padding-left: 0.875rem; }
+
+/* left/right positioning */
+[dir="rtl"] .left-2\.5 { left: auto; right: 0.625rem; }
+[dir="rtl"] .left-1\.5 { left: auto; right: 0.375rem; }
+[dir="rtl"] .left-1 { left: auto; right: 0.25rem; }
+[dir="rtl"] .left-0 { left: auto; right: 0; }
+[dir="rtl"] .right-2\.5 { right: auto; left: 0.625rem; }
+[dir="rtl"] .right-2 { right: auto; left: 0.5rem; }
+[dir="rtl"] .right-1\.5 { right: auto; left: 0.375rem; }
+[dir="rtl"] .right-1 { right: auto; left: 0.25rem; }
+[dir="rtl"] .right-3\.5 { right: auto; left: 0.875rem; }
+[dir="rtl"] .right-3 { right: auto; left: 0.75rem; }
+[dir="rtl"] .right-0 { right: auto; left: 0; }
+
+/* borders that encode direction */
+[dir="rtl"] .border-l-\[3px\] { border-left-width: 0; border-right-width: 3px; }
+[dir="rtl"] .border-l { border-left-width: 0; border-right-width: 1px; }
+[dir="rtl"] .border-r { border-right-width: 0; border-left-width: 1px; }
+[dir="rtl"] .rounded-r-full { border-radius: 9999px 0 0 9999px; }
+[dir="rtl"] .rounded-l-full { border-radius: 0 9999px 9999px 0; }
+
+/* the language-aware body copy picks Vazirmatn for fa/ar */
+html[lang="fa"] body,
+html[lang="ar"] body {
+  font-family: "Vazirmatn Variable", Vazirmatn, Inter, "Segoe UI", system-ui, sans-serif;
+}
+html[lang="ar"] .prose-vault {
+  line-height: 1.9;
+}
+
+/* Switch: the knob is physical, so mirror it in RTL */
+[dir="rtl"] [data-state="checked"] > span:last-child {
+  transform: translateX(-17px);
+}
+[dir="rtl"] [data-state="unchecked"] > span:last-child {
+  transform: translateX(-2px);
+}
+/* Checkbox/segmented control icons stay unmirrored */
+[dir="rtl"] .rtl-swap * {
+  transform: none;
+}
