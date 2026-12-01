@@ -23,5 +23,4 @@ scripts/promo/timeline2.json
 scripts/promo/music.wav
 
 # large binaries are published as GitHub Release assets, not committed
-installer/*.exe
 docs/media/*.mp4
